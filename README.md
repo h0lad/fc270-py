@@ -48,34 +48,78 @@ ft270 [--vid VID] [--pid PID]
       <command> [args]
 ```
 
-Common commands:
+Common commands, ordered by typical use.
+
+Read-only inspection:
 
 ```bash
 ft270 version
+ft270 info
 ft270 status
 ft270 features
-ft270 info
 ft270 read /customer/ucam_config.ini
 ft270 config plan brightness 7
-ft270 --allow-writes config set brightness 7 --apply
-ft270 --allow-writes config restore
-ft270 --allow-shell shell "uname -a"
-ft270 raw-vif --info
-ft270 raw-vif --dump -o raw.raw
 ft270 audio state
 ft270 runtime files
 ft270 runtime modules g_webcam
-ft270 --allow-shell runtime system
-ft270 menu status
-ft270 --allow-writes menu ok
+ft270 raw-vif --info
 ft270 xu list
 ft270 xu probe 23 --probe-size 64
+ft270 menu status
+```
+
+Configuration changes with backup and readback:
+
+```bash
+ft270 --allow-writes config set brightness 7 --apply
+ft270 --allow-writes config restore
+```
+
+Shell and runtime inspection:
+
+```bash
+ft270 --allow-shell shell "uname -a"
+ft270 --allow-shell runtime system
+```
+
+Media, proxy and diagnostics:
+
+```bash
+ft270 raw-vif --dump -o raw.raw
 ft270 --allow-shell proxy install
 ft270 --allow-shell proxy request --port 1259 --hex 8101060103030303ff
+ft270 --allow-writes menu ok
 ft270 dump-mtd -o mtd-dump
 ```
 
 Configuration subcommands: `status`, `plan`, `set`, `restore`. Use `--apply` and `--reboot` where supported.
+
+## Enable H.265
+
+Preview the change:
+
+```bash
+ft270 config plan h265 1
+```
+
+Apply the change with backup and reboot:
+
+```bash
+ft270 --allow-experimental --allow-writes --allow-reboot --yes config set h265 1 --apply --reboot
+```
+
+Verify the active state and advertised formats:
+
+```bash
+ft270 status | grep '^h265'
+ft270 info
+```
+
+Disable H.265 again:
+
+```bash
+ft270 --allow-experimental --allow-writes --allow-reboot --yes config set h265 0 --apply --reboot
+```
 
 ## Tests
 
