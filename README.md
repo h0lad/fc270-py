@@ -9,6 +9,10 @@ cd ft270-py
 python3.14 -m pip install -e '.[test]'
 ```
 
+## Warning
+
+It's easy to push this Webcam into a endless bootloop of dead. Then you need a serial adapter to revive it.
+
 ## Python API
 
 ```python
