@@ -132,7 +132,6 @@ pytest -q --cov=ft270 --cov-branch --cov-fail-under=100
 
 - [docs/PROTOCOL.md](docs/PROTOCOL.md): HID frames, file operations, proxy, XU.
 - [docs/FEATURES.md](docs/FEATURES.md): feature registry and key families.
-- Repo root: `HID_PROTOCOL.md`, `AUDIO_DSP.md`, `LICENSE_KEY_API.md`, `BINARY_ANALYSIS.md`, `BINARY_FINDINGS.md`, `RAW_SENSOR_DUMP.md`, `BRIEFING.md`.
 
 ## License
 
