@@ -1,6 +1,10 @@
 # ft270-py
 
-Python 3.14 library and CLI for the FS.com FC270-4K webcam (`2e7e:0877`, ValueHD JX1702US, O46, SOC 9.0.37).
+Python 3.14 library and CLI for the FS.com FC270-4K webcam.
+
+USB ID:`2e7e:0877`
+
+Whitelabel name: ValueHD JX1702USa
 
 ## Install
 
